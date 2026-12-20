@@ -1,0 +1,22 @@
+/* Big-O Lens dashboard extras · © 2026 Imudaypamu */
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.verdict .big-cx { font: 700 28px/1.2 var(--font, inherit); margin: 4px 0 6px; letter-spacing: -0.01em; }
+.verdict .big-cx.small { font-size: 18px; text-transform: capitalize; font-family: inherit; }
+.verdict .model { grid-column: 1 / -1; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); }
+.steps { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.steps li { padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 4%, transparent); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.steps li.loop { border-left: 3px solid var(--s1); }
+.steps li.rec { border-left: 3px solid var(--critical); }
+.steps .ln { font: 600 11px var(--mono); color: var(--accent); white-space: nowrap; }
+.steps .total { margin-left: auto; font: 600 11px var(--mono); color: var(--ink-2); }
+.steps .subtle { flex-basis: 100%; }
+.code { font: 12px/1.6 var(--mono); border-radius: 8px; overflow: auto; max-height: 560px; background: color-mix(in srgb, var(--ink) 4%, transparent); padding: 6px 0; }
+.code .cl { display: flex; gap: 10px; padding: 0 10px; white-space: pre; cursor: pointer; }
+.code .cl:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.code .cl .n { width: 34px; flex: none; text-align: right; color: var(--ink-3); user-select: none; }
+.code .cl .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.code .cl.hot { background: color-mix(in srgb, var(--warning) 18%, transparent); }
+.code .cl.hot .n { color: var(--ink); font-weight: 700; }
+.code .cl .mult { color: var(--s1); font-weight: 700; flex: none; }
+select.input { max-width: 420px; }
+@media (max-width: 700px) { .verdict { grid-template-columns: 1fr; } }

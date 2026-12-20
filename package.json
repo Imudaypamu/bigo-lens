@@ -1,0 +1,50 @@
+{
+  "name": "bigo-lens",
+  "displayName": "Big-O Lens: Time & Space Complexity",
+  "description": "See the time and space complexity of every function as you code, with a step-by-step explanation: loops, library calls, recursion, amortised loops and graph traversals. Python, C, C++, Java, C#, JavaScript, TypeScript, Go, Rust and Kotlin.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "author": { "name": "Imudaypamu", "url": "https://github.com/Imudaypamu" },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#14213d", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/bigo-lens.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/bigo-lens/issues" },
+  "homepage": "https://github.com/Imudaypamu/bigo-lens#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Education", "Programming Languages", "Linters", "Visualization"],
+  "keywords": ["big o", "complexity", "time complexity", "space complexity", "algorithms", "dsa", "competitive programming", "leetcode", "interview prep", "students"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:python", "onLanguage:c", "onLanguage:cpp", "onLanguage:java", "onLanguage:csharp", "onLanguage:javascript", "onLanguage:typescript", "onLanguage:javascriptreact", "onLanguage:typescriptreact", "onLanguage:go", "onLanguage:rust", "onLanguage:kotlin"],
+  "contributes": {
+    "commands": [
+      { "command": "bigoLens.dashboard", "title": "Open Dashboard", "category": "Big-O Lens", "icon": "$(pulse)" },
+      { "command": "bigoLens.explain", "title": "Explain This Function's Complexity", "category": "Big-O Lens" },
+      { "command": "bigoLens.setBudget", "title": "Set Input Size & Time Limit… ✦", "category": "Big-O Lens" },
+      { "command": "bigoLens.toggleInline", "title": "Toggle Inline Loop Multipliers ✦", "category": "Big-O Lens" },
+      { "command": "bigoLens.scanWorkspace", "title": "Analyse Workspace ✦", "category": "Big-O Lens" },
+      { "command": "bigoLens.exportReport", "title": "Export Complexity Report (Markdown) ✦", "category": "Big-O Lens" },
+      { "command": "bigoLens.premium", "title": "Basic & Premium…", "category": "Big-O Lens", "icon": "$(sparkle)" },
+      { "command": "bigoLens.enterLicense", "title": "Enter Premium Licence Key…", "category": "Big-O Lens" }
+    ],
+    "menus": {
+      "editor/context": [{ "command": "bigoLens.explain", "group": "9_bigo", "when": "editorLangId =~ /^(python|c|cpp|java|csharp|javascript|typescript|javascriptreact|typescriptreact|go|rust|kotlin)$/" }],
+      "editor/title": [{ "command": "bigoLens.dashboard", "group": "navigation", "when": "editorLangId =~ /^(python|c|cpp|java|csharp|javascript|typescript|go|rust|kotlin)$/ && config.bigoLens.titleButton" }]
+    },
+    "keybindings": [{ "command": "bigoLens.explain", "key": "ctrl+alt+o", "mac": "cmd+alt+o", "when": "editorTextFocus" }],
+    "configuration": {
+      "title": "Big-O Lens",
+      "properties": {
+        "bigoLens.codeLens": { "type": "boolean", "default": true, "description": "Show time and space complexity above every function." },
+        "bigoLens.statusBar": { "type": "boolean", "default": true, "description": "Show the slowest function's complexity in the status bar." },
+        "bigoLens.titleButton": { "type": "boolean", "default": false, "description": "Show a dashboard button in the editor title bar." },
+        "bigoLens.inlineMultipliers": { "type": "boolean", "default": true, "description": "Premium: show × n / × log n and the running total after each loop." },
+        "bigoLens.hints": { "type": "boolean", "default": true, "description": "Premium: show optimisation hints as editor information diagnostics." },
+        "bigoLens.defaultN": { "type": "number", "default": 100000, "description": "Premium time-limit check: input size used when no constraint like \"n <= 2*10^5\" is written in the file." },
+        "bigoLens.timeLimit": { "type": "number", "default": 0, "description": "Premium time-limit check: seconds (0 = read \"time limit: 2 seconds\" from the file, else 1)." },
+        "bigoLens.opsPerSecond": { "type": "number", "default": 0, "description": "Premium time-limit check: simple operations per second (0 = by language: C/C++/Rust 2e8, Java/Go/C#/Kotlin 1e8, JS 5e7, Python 1e7)." },
+        "bigoLens.maxFileKB": { "type": "number", "default": 512, "description": "Skip files larger than this (KB)." }
+      }
+    }
+  }
+}
